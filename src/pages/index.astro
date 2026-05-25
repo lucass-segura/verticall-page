@@ -1,0 +1,1357 @@
+---
+import "../styles/global.css";
+import { Header } from "@/components/ui/header-2";
+import EtherealBeamsHero from "@/components/ui/ethereal-beams-hero";
+import { AiChatWidget } from "@/components/ui/ai-chat-widget";
+
+const products = [
+	{
+		number: "01",
+		title: "CRM / BPM",
+		subtitle: "Gestión de clientes y procesos",
+		description:
+			"Manejá tu pipeline comercial, automatizá procesos internos y registrá cada interacción con tus clientes desde una sola plataforma.",
+		points: [
+			"Pipeline de ventas visual",
+			"Automatización de aprobaciones y flujos",
+			"Historial completo por cliente",
+			"Dashboard en tiempo real",
+			"Integración con WhatsApp y email",
+		],
+		type: "crm",
+		image: "/assets/services/crm.png",
+	},
+	{
+		number: "02",
+		title: "LINE UP",
+		subtitle: "Gestión de filas y turnos",
+		description:
+			"Eliminá las colas en tu sucursal, clínica u organismo. Tótem de autogestión, llamador digital y métricas en tiempo real.",
+		points: [
+			"Tótem táctil o con botones físicos",
+			"Pantalla de llamado en sala de espera",
+			"Panel del operador en mostrador",
+			"Tiempo de atención y colas por hora",
+			"Ideal para salud, prepagas y sindicatos",
+		],
+		type: "lineup",
+		image: "/assets/services/line_up.png",
+	},
+	{
+		number: "03",
+		title: "BUDGET",
+		subtitle: "Cotizador web para vendedores",
+		description:
+			"Tu fuerza de ventas cotiza en campo en menos de 1 minuto. Presupuesto en PDF enviado por WhatsApp al instante.",
+		points: [
+			"Flujo de 4 pasos desde el celular",
+			"Precios siempre actualizados en la nube",
+			"Bonificaciones y descuentos controlados",
+			"Envío automático por WhatsApp / email",
+			"Dashboard del supervisor por vendedor",
+		],
+		type: "budget",
+		image: "/assets/services/budget.png",
+	},
+];
+
+const services = [
+	{
+		label: "Servicio tecnológico",
+		title: "Gestión Omnicanal",
+		description:
+			"Unificá WhatsApp, Instagram, Facebook y más canales en una sola plataforma. Tu equipo atiende todo desde un lugar, con supervisión en tiempo real.",
+		points: [
+			"API Oficial de WhatsApp Business",
+			"Múltiples agentes simultáneos",
+			"Chatbot y atención humana integrados",
+			"Campañas masivas y segmentadas",
+			"Panel de supervisión y métricas",
+		],
+	},
+	{
+		label: "Suite económica",
+		title: "Octopus",
+		description:
+			"Automatizá tu WhatsApp con un chatbot multicanal. Disponible 24 hs, fácil de configurar, bajo costo mensual. Ideal para emprendimientos y PYMES.",
+		points: [
+			"Chatbot con botones predefinidos",
+			"Widget webchat para tu sitio",
+			"Derivación a agente humano",
+			"Automatización de respuestas frecuentes",
+			"Implementación rápida",
+		],
+	},
+];
+
+const consulting = [
+	{
+		title: "Auditoría",
+		description:
+			"Diagnóstico completo de tus procesos antes de implementar cualquier sistema.",
+	},
+	{
+		title: "Asesoría",
+		description:
+			"Acompañamiento para tomar las mejores decisiones tecnológicas para tu empresa.",
+	},
+	{
+		title: "Desarrollo a demanda",
+		description:
+			"Desarrollamos exactamente lo que necesitás cuando ningún producto estándar encaja.",
+	},
+];
+
+const reasons = [
+	{
+		title: "100% local",
+		text: "Soporte en tu zona horaria, en español, desde Córdoba, Argentina.",
+	},
+	{
+		title: "Implementación en semanas",
+		text: "Sin proyectos que nunca terminan. El sistema funciona rápido.",
+	},
+	{
+		title: "Personalización real",
+		text: "Adaptamos cada producto a tu proceso. No al revés.",
+	},
+	{
+		title: "Precios para Argentina",
+		text: "Tarifa mensual clara, sin licencias en dólares imposibles.",
+	},
+];
+
+const allClients = [
+	"Telemercado SRL",
+	"SOELSAC",
+	"Sanatorio Allende",
+	"MET Medicina",
+	"La Voz del Interior",
+	"Olas Seguros",
+	"Apross",
+	"Montironi",
+	"ProCórdoba",
+	"Grupo GEA",
+	"Indusplast",
+	"Colegio Escribanos",
+	"Activa",
+	"Premus",
+	"Amsterdam",
+	"Sec. de Salud",
+	"Inv. Asunción",
+	"Serv. Integrales",
+];
+
+const clientRowOne = allClients.slice(0, 9);
+const clientRowTwo = allClients.slice(9);
+
+const solutionOptions = [
+	"CRM / BPM",
+	"LINE UP",
+	"BUDGET",
+	"Gestión Omnicanal",
+	"Octopus (chatbot)",
+	"No sé todavía / quiero asesoría",
+];
+
+const siteUrl = "https://www.verticall.com.ar/";
+const pageTitle = "Verticall Customer Solutions | Software empresarial";
+const pageDescription =
+	"Verticall desarrolla software empresarial y servicios tecnológicos para gestionar clientes, procesos y comunicaciones. Córdoba, Argentina.";
+const ogImage = new URL(
+	"/assets/images/verticall-hero.jpg",
+	siteUrl,
+).toString();
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	"@id": `${siteUrl}#organization`,
+	name: "Verticall S.A.",
+	alternateName: "Verticall Customer Solutions",
+	url: siteUrl,
+	logo: new URL("/favicon.svg", siteUrl).toString(),
+	image: ogImage,
+	description: pageDescription,
+	email: "info@verticall.com.ar",
+	telephone: "+54 9 351 614-5386",
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Córdoba",
+		addressCountry: "AR",
+	},
+	areaServed: [
+		{
+			"@type": "Country",
+			name: "Argentina",
+		},
+		{
+			"@type": "Place",
+			name: "Latinoamérica",
+		},
+	],
+	serviceType: [
+		"Software CRM y BPM",
+		"Gestión de filas y turnos",
+		"Cotizador web para vendedores",
+		"Gestión omnicanal",
+		"Chatbots y automatización",
+		"Consultoría tecnológica",
+	],
+	knowsAbout: [
+		"CRM",
+		"BPM",
+		"WhatsApp Business API",
+		"Automatización de procesos",
+		"Software empresarial",
+	],
+};
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={pageDescription} />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={siteUrl} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:site_name" content="Verticall S.A." />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:image" content={ogImage} />
+		<meta
+			property="og:image:alt"
+			content="Equipo de atención y tecnología de Verticall trabajando con dashboards empresariales"
+		/>
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={pageDescription} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta
+			name="twitter:image:alt"
+			content="Equipo de atención y tecnología de Verticall trabajando con dashboards empresariales"
+		/>
+
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(structuredData)}
+		/>
+		<title>{pageTitle}</title>
+	</head>
+	<body class="text-[#1F2933] antialiased">
+		<Header client:load />
+
+		<main id="inicio">
+			<EtherealBeamsHero client:load />
+
+			<section id="productos" class="bg-[#F5F7FA] px-4 py-14 sm:py-20 lg:py-28">
+				<div class="mx-auto max-w-6xl">
+					<div class="mx-auto max-w-3xl text-center">
+						<p
+							class="text-xs font-black uppercase tracking-[0.18em] text-[#435ED3] sm:text-sm sm:tracking-[0.22em]"
+						>
+							Software propio Verticall
+						</p>
+						<h2
+							class="mt-3 text-[1.7rem] font-black uppercase leading-tight text-[#1F2933] sm:mt-4 sm:text-5xl"
+						>
+							Herramientas que <span class="text-[#F4511E]"
+								>desarrollamos para vos</span
+							>
+						</h2>
+						<p class="mt-4 text-base leading-7 text-[#1F2933] sm:mt-5 sm:text-lg sm:leading-8">
+							Tres productos 100% Verticall. Sin licencias en
+							dólares imposibles, sin soporte en otro continente,
+							sin letra chica.
+						</p>
+					</div>
+
+					<div
+						class="mt-9 grid gap-6 sm:mt-14 sm:gap-10 lg:relative lg:block lg:h-[320vh]"
+						data-sticky-stack
+					>
+						<div
+							class="grid gap-6 sm:gap-10 lg:sticky lg:top-[104px] lg:block lg:h-[620px]"
+						>
+							{
+								products.map((product, index) => (
+									<article
+										class="group flex flex-col items-center gap-6 rounded-2xl border border-[#C4C5D7]/70 bg-white p-4 shadow-sm transition-shadow duration-500 hover:shadow-2xl hover:shadow-[#1F2933]/[0.08] sm:gap-10 sm:rounded-[2rem] sm:p-6 md:p-10 lg:absolute lg:inset-0 lg:flex-row lg:gap-16 lg:p-12 lg:h-[620px] lg:overflow-hidden lg:will-change-transform"
+										style={`z-index: ${10 + index};`}
+										data-stack-card
+									>
+										<div class="w-full lg:w-1/2">
+											<div
+												class:list={[
+													"relative overflow-hidden rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_20px_44px_rgba(0,0,0,0.08)] sm:rounded-[2rem]",
+													product.type === "lineup"
+														? "bg-[#FFDBD0]/45"
+														: product.type ===
+															  "budget"
+															? "bg-[#E2E2E5]"
+															: "bg-[#F3F3F6]",
+												]}
+											>
+												<div class="relative aspect-[16/10] overflow-hidden">
+													<img
+														src={product.image}
+														alt={`Vista representativa de ${product.title}: ${product.subtitle}`}
+														class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+														loading="lazy"
+													/>
+													<div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(31,41,51,0.18)_100%)]" />
+												</div>
+												<div
+													class:list={[
+														"absolute blur-3xl",
+														product.type ===
+														"lineup"
+															? "-left-12 -top-12 size-64 rounded-full bg-[#F4511E]/10"
+															: product.type ===
+																  "budget"
+																? "bottom-0 right-0 h-1 w-full bg-gradient-to-r from-[#435ED3] via-[#F4511E] to-[#6A6F79] blur-0"
+																: "-bottom-8 -right-8 size-48 rounded-full bg-[#435ED3]/5",
+													]}
+												/>
+											</div>
+										</div>
+										<div class="w-full space-y-3 sm:space-y-5 lg:w-1/2">
+											<div class="flex items-center gap-3">
+												<span
+													class:list={[
+														"rounded-full px-3 py-1 text-sm font-black",
+														product.type ===
+														"lineup"
+															? "bg-[#FFDBD0] text-[#3A0B00]"
+															: product.type ===
+																  "budget"
+																? "bg-[#DEE2ED] text-[#171C23]"
+																: "bg-[#DEE1FF] text-[#001159]",
+													]}
+												>
+													{product.number}
+												</span>
+												<span
+													class:list={[
+														"text-sm font-black uppercase tracking-[0.1em]",
+														product.type ===
+														"lineup"
+															? "text-[#F4511E]"
+															: product.type ===
+																  "budget"
+																? "text-[#525760]"
+																: "text-[#435ED3]",
+													]}
+												>
+													Producto propio
+												</span>
+											</div>
+											<h3 class="text-[1.35rem] font-black uppercase leading-[1.15] tracking-normal text-[#1A1C1E] sm:text-[32px] sm:leading-[1.2]">
+												{product.title}
+											</h3>
+											<p
+												class:list={[
+													"text-lg font-black uppercase leading-[1.25] sm:text-2xl sm:leading-[1.3]",
+													product.type === "lineup"
+														? "text-[#F4511E]"
+														: product.type ===
+															  "budget"
+															? "text-[#525760]"
+															: "text-[#435ED3]",
+												]}
+											>
+												{product.subtitle}
+											</p>
+											<p class="text-sm leading-6 text-[#444655] sm:text-base sm:leading-[1.6]">
+												{product.description}
+											</p>
+											<ul class="space-y-2 pt-2 sm:space-y-3 sm:pt-3">
+												{product.points.map((point) => (
+													<li class="flex items-center gap-3 text-sm leading-6 text-[#1A1C1E] sm:gap-4 sm:text-base sm:leading-[1.6]">
+														<span
+															class:list={[
+																"shrink-0 font-black",
+																product.type ===
+																"lineup"
+																	? "text-[#F4511E]"
+																	: product.type ===
+																		  "budget"
+																		? "text-[#525760]"
+																		: "text-[#435ED3]",
+															]}
+															aria-hidden="true"
+														>
+															&gt;
+														</span>
+														<span>{point}</span>
+													</li>
+												))}
+											</ul>
+											<div class="pt-5">
+												<a
+													class:list={[
+														"group inline-flex items-center gap-2 text-sm font-black",
+														product.type ===
+														"lineup"
+															? "text-[#F4511E]"
+															: product.type ===
+																  "budget"
+																? "text-[#525760]"
+																: "text-[#435ED3]",
+													]}
+													href="#contacto"
+												>
+													Conocer más
+													<svg
+														class="size-4 transition-transform group-hover:translate-x-1"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="2"
+														aria-hidden="true"
+													>
+														<path d="M5 12h14M13 5l7 7-7 7" />
+													</svg>
+												</a>
+											</div>
+										</div>
+									</article>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section
+				id="servicios"
+				class="relative scroll-mt-24 overflow-hidden bg-[#F8FAFC] px-4 py-14 text-[#1F2933] sm:py-20 lg:py-28"
+			>
+				<div
+					class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(244,81,30,0.16),transparent_30rem),radial-gradient(circle_at_88%_12%,rgba(67,94,211,0.18),transparent_34rem),linear-gradient(135deg,#F8FAFC_0%,#E8EEF8_48%,#FFF4EE_100%)]"
+				>
+				</div>
+				<div
+					class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/70 to-transparent"
+				>
+				</div>
+				<div class="mx-auto max-w-6xl">
+					<div class="relative">
+						<div class="mx-auto max-w-3xl text-center">
+							<p
+								class="text-xs font-black uppercase tracking-[0.18em] text-[#435ED3] sm:text-sm sm:tracking-[0.22em]"
+							>
+								Servicios tecnológicos
+							</p>
+							<h2
+								class="mt-3 text-[1.7rem] font-black uppercase leading-tight sm:mt-4 sm:text-5xl"
+							>
+								Comunicación moderna y <span
+									class="text-[#F4511E]">automatización</span
+								>
+							</h2>
+							<p class="mt-4 text-base leading-7 text-[#444655] sm:mt-5 sm:text-lg sm:leading-8">
+								Además de nuestro software, gestionamos y
+								automatizamos la comunicación digital de tu
+								empresa con plataformas de última generación.
+							</p>
+						</div>
+
+						<div
+							class="mx-auto mt-9 grid max-w-5xl gap-5 sm:mt-14 sm:gap-8 lg:grid-cols-2"
+						>
+							{
+								services.map((service) => (
+									<article class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/65 p-5 shadow-[0_4px_30px_rgba(31,41,51,0.06)] backdrop-blur-2xl transition hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(31,41,51,0.11)] sm:rounded-[2rem] sm:p-8 md:p-10">
+										<div class="absolute right-0 top-0 size-44 translate-x-14 -translate-y-14 rounded-full bg-[#435ED3]/10 blur-3xl transition group-hover:bg-[#F4511E]/15" />
+										<div class="relative">
+											<div class="flex items-center gap-3">
+												<div class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-[#435ED3] shadow-sm ring-1 ring-[#E2E8F0]">
+													{service.title ===
+														"Gestión Omnicanal" && (
+														<svg
+															class="size-6"
+															viewBox="0 0 24 24"
+															fill="none"
+															stroke="currentColor"
+															stroke-width="1.8"
+															aria-hidden="true"
+														>
+															<path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-5 3v-3" />
+															<path d="M8 9h8M8 12h5" />
+														</svg>
+													)}
+													{service.title ===
+														"Octopus" && (
+														<svg
+															class="size-6"
+															viewBox="0 0 24 24"
+															fill="none"
+															stroke="currentColor"
+															stroke-width="1.8"
+															aria-hidden="true"
+														>
+															<path d="M12 4a5 5 0 0 0-5 5v3h10V9a5 5 0 0 0-5-5Z" />
+															<path d="M7 12c-2 1-3 2.3-3 4 0 1.3.9 2 2 2 1.4 0 2.2-1 2.7-2.2" />
+															<path d="M17 12c2 1 3 2.3 3 4 0 1.3-.9 2-2 2-1.4 0-2.2-1-2.7-2.2" />
+															<path d="M10 12v7M14 12v7" />
+														</svg>
+													)}
+												</div>
+												<div>
+													<p class="text-xs font-black uppercase tracking-[0.2em] text-[#435ED3]">
+														{service.label}
+													</p>
+													<h3 class="mt-1 text-xl font-black uppercase tracking-[0.04em] text-[#1F2933]">
+														{service.title}
+													</h3>
+												</div>
+											</div>
+											<p class="mt-5 text-sm leading-6 text-[#444655] sm:mt-6 sm:text-base sm:leading-7">
+												{service.description}
+											</p>
+											<ul class="mt-5 grid flex-1 gap-2 text-[#5B6170] sm:mt-7 sm:gap-3">
+												{service.points.map((point) => (
+													<li class="flex gap-3 text-sm font-semibold leading-6">
+														<span
+															class="shrink-0 font-black text-[#F4511E]"
+															aria-hidden="true"
+														>
+															&gt;
+														</span>
+														<span>{point}</span>
+													</li>
+												))}
+											</ul>
+											<a
+												class="mt-6 inline-flex w-fit rounded-full bg-white px-5 py-2.5 text-sm font-black text-[#1F2933] shadow-sm ring-1 ring-[#E2E8F0] transition hover:-translate-y-0.5 hover:text-[#F4511E] hover:shadow-md sm:mt-9 sm:px-6 sm:py-3"
+												href="#contacto"
+											>
+												Conocer servicio
+											</a>
+										</div>
+									</article>
+								))
+							}
+						</div>
+
+						<div
+							class="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-3"
+						>
+							{
+								consulting.map((item) => (
+									<div class="group flex h-full flex-col rounded-2xl border border-white/80 bg-white/60 p-5 shadow-[0_4px_30px_rgba(31,41,51,0.05)] backdrop-blur-2xl transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(31,41,51,0.09)] sm:rounded-[2rem] sm:p-8">
+										<div class="flex items-center gap-3">
+											<div class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-[#F4511E] shadow-sm ring-1 ring-[#E2E8F0] transition group-hover:text-[#435ED3]">
+												{item.title === "Auditoría" && (
+													<svg
+														class="size-6"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.8"
+														aria-hidden="true"
+													>
+														<path d="M9 11l2 2 4-4" />
+														<path d="M12 3l7 3v5c0 4.5-2.9 8.5-7 10-4.1-1.5-7-5.5-7-10V6l7-3Z" />
+													</svg>
+												)}
+												{item.title === "Asesoría" && (
+													<svg
+														class="size-6"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.8"
+														aria-hidden="true"
+													>
+														<path d="M4 19c3-5 5.5-7.5 9-9" />
+														<path d="M14 4h6v6" />
+														<path d="M14 4l6 6" />
+														<path d="M4 5h6M4 9h4" />
+													</svg>
+												)}
+												{item.title ===
+													"Desarrollo a demanda" && (
+													<svg
+														class="size-6"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.8"
+														aria-hidden="true"
+													>
+														<path d="M8 9l-4 3 4 3" />
+														<path d="M16 9l4 3-4 3" />
+														<path d="M14 4l-4 16" />
+													</svg>
+												)}
+											</div>
+											<h3 class="text-xl font-black uppercase tracking-[0.04em] text-[#1F2933]">
+												{item.title}
+											</h3>
+										</div>
+										<p class="mt-4 flex-1 text-sm leading-7 text-[#5B6170]">
+											{item.description}
+										</p>
+										<a
+											class="mt-8 inline-flex w-fit rounded-full bg-white px-5 py-2.5 text-sm font-black text-[#1F2933] shadow-sm ring-1 ring-[#E2E8F0] transition hover:text-[#F4511E] hover:shadow-md"
+											href="#contacto"
+										>
+											Consultar
+										</a>
+									</div>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section
+				id="nosotros"
+				class="relative overflow-hidden px-4 py-14 sm:py-20 lg:py-28"
+			>
+				<div
+					class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_16%,rgba(244,81,30,0.12),transparent_28rem),radial-gradient(circle_at_88%_30%,rgba(67,94,211,0.12),transparent_30rem)]"
+				>
+				</div>
+				<div class="mx-auto max-w-6xl">
+					<div class="relative mx-auto max-w-3xl text-center">
+						<p
+							class="text-xs font-black uppercase tracking-[0.18em] text-[#435ED3] sm:text-sm sm:tracking-[0.22em]"
+						>
+							Por qué Verticall
+						</p>
+						<h2
+							class="mt-3 text-[1.7rem] font-black uppercase leading-tight text-[#1F2933] sm:mt-4 sm:text-5xl"
+						>
+							Software con <span class="text-[#F4511E]"
+								>soporte</span
+							>
+							<span class="text-[#F4511E]">real</span>, no solo
+							una licencia
+						</h2>
+					</div>
+					<div
+						class="relative mt-7 grid gap-6 sm:mt-12 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start"
+					>
+						<div class="lg:sticky lg:top-28">
+							<blockquote
+								class="border-l-4 border-[#F4511E] pl-3 text-base font-black leading-6 text-[#1F2933] sm:pl-5 sm:text-2xl sm:leading-9"
+							>
+								“Somos una plataforma que conoce el mercado
+								Latinoamérica.”
+							</blockquote>
+							<p
+								class="mt-4 max-w-xl text-sm leading-6 text-[#444655] sm:mt-6 sm:text-lg sm:leading-8"
+							>
+								Somos el equipo que atiende el teléfono,
+								entiende tu problema y lo resuelve en tu idioma,
+								en tu zona horaria, con conocimiento real del
+								mercado argentino.
+							</p>
+							<div
+								class="mt-5 flex flex-wrap gap-5 border-t border-[#E2E8F0] pt-4 sm:mt-8 sm:gap-8 sm:pt-7"
+							>
+								<div>
+									<p
+										class="text-2xl font-black text-[#F4511E] sm:text-4xl"
+									>
+										15+
+									</p>
+									<p
+										class="mt-1 text-[0.66rem] font-black uppercase tracking-[0.12em] text-[#6B7280] sm:text-xs sm:tracking-[0.14em]"
+									>
+										Años en mercado
+									</p>
+								</div>
+								<div>
+									<p
+										class="text-2xl font-black text-[#435ED3] sm:text-4xl"
+									>
+										100%
+									</p>
+									<p
+										class="mt-1 text-[0.66rem] font-black uppercase tracking-[0.12em] text-[#6B7280] sm:text-xs sm:tracking-[0.14em]"
+									>
+										Soporte local
+									</p>
+								</div>
+							</div>
+						</div>
+						<div class="grid gap-4 sm:gap-6">
+							{
+								reasons.map((reason, index) => (
+									<div class="group grid gap-3 border-b border-[#E2E8F0] pb-4 last:border-b-0 sm:grid-cols-[auto_1fr] sm:gap-4 sm:pb-6">
+										<div
+											class:list={[
+												"grid size-10 place-items-center rounded-xl text-white shadow-lg transition group-hover:-translate-y-1 sm:size-12 sm:rounded-2xl",
+												index % 2 === 0
+													? "bg-[#435ED3] shadow-[#435ED3]/20"
+													: "bg-[#F4511E] shadow-[#F4511E]/20",
+											]}
+										>
+											{reason.title === "100% local" && (
+												<svg
+													class="size-5 sm:size-6"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.8"
+													aria-hidden="true"
+												>
+													<path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z" />
+													<path d="M12 10.5h.01" />
+												</svg>
+											)}
+											{reason.title ===
+												"Implementación en semanas" && (
+												<svg
+													class="size-5 sm:size-6"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.8"
+													aria-hidden="true"
+												>
+													<path d="M5 12h14" />
+													<path d="M13 6l6 6-6 6" />
+													<path d="M5 6v12" />
+												</svg>
+											)}
+											{reason.title ===
+												"Personalización real" && (
+												<svg
+													class="size-5 sm:size-6"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.8"
+													aria-hidden="true"
+												>
+													<path d="M4 7h10" />
+													<path d="M4 17h16" />
+													<path d="M14 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" />
+													<path d="M4 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" />
+												</svg>
+											)}
+											{reason.title ===
+												"Precios para Argentina" && (
+												<svg
+													class="size-5 sm:size-6"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.8"
+													aria-hidden="true"
+												>
+													<path d="M12 3v18" />
+													<path d="M17 7.5c-.8-1-2.1-1.5-4-1.5-2.3 0-4 1-4 2.8 0 1.7 1.5 2.4 4 3 2.5.6 4 1.3 4 3.2 0 1.8-1.7 3-4.2 3-2 0-3.5-.6-4.6-1.8" />
+												</svg>
+											)}
+										</div>
+										<div>
+											<h3 class="text-base font-black uppercase text-[#1F2933] sm:text-xl">
+												{reason.title}
+											</h3>
+											<p class="mt-1.5 text-sm leading-6 text-[#444655] sm:mt-2 sm:text-base sm:leading-7">
+												{reason.text}
+											</p>
+										</div>
+									</div>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section
+				id="clientes"
+				class="relative overflow-hidden border-y border-[#E2E8F0] bg-[#F8FAFC] px-4 py-14 sm:py-20"
+			>
+				<div
+					class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(67,94,211,0.12),transparent_28rem),radial-gradient(circle_at_80%_70%,rgba(244,81,30,0.12),transparent_30rem)]"
+				>
+				</div>
+				<div class="relative mx-auto max-w-6xl">
+					<div class="mx-auto max-w-3xl text-center">
+						<p
+							class="text-xs font-black uppercase tracking-[0.18em] text-[#435ED3] sm:text-sm sm:tracking-[0.22em]"
+						>
+							+18 Clientes activos
+						</p>
+						<h2
+							class="mt-3 text-[1.7rem] font-black uppercase leading-tight text-[#1F2933] sm:mt-4 sm:text-5xl"
+						>
+							Organizaciones que <span class="text-[#F4511E]"
+								>confían en Verticall</span
+							>
+						</h2>
+						<p
+							class="mt-4 text-base font-semibold leading-7 text-[#5B6170] sm:mt-5 sm:text-lg sm:leading-8"
+						>
+							Salud · Seguros · Medios · Retail · Organismos
+						</p>
+					</div>
+
+					<div class="mt-8 space-y-4 sm:mt-12 sm:space-y-5">
+						<div class="client-marquee">
+							<div class="client-track">
+								{
+									[...clientRowOne, ...clientRowOne].map(
+										(client) => (
+											<div class="client-logo-card">
+												<span>{client}</span>
+											</div>
+										),
+									)
+								}
+							</div>
+						</div>
+						<div class="client-marquee">
+							<div class="client-track client-track-reverse">
+								{
+									[...clientRowTwo, ...clientRowTwo].map(
+										(client) => (
+											<div class="client-logo-card">
+												<span>{client}</span>
+											</div>
+										),
+									)
+								}
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section
+				class="relative overflow-hidden bg-[#F4511E] px-4 py-14 text-white sm:py-20 lg:py-24"
+			>
+				<div
+					class="pointer-events-none absolute -left-8 top-1/2 hidden -translate-y-1/2 opacity-22 md:block"
+				>
+					<svg
+						width="120"
+						height="210"
+						viewBox="0 0 80 140"
+						fill="none"
+						aria-hidden="true"
+					>
+						<polyline
+							points="10,10 60,70 10,130"
+							stroke="white"
+							stroke-width="12"
+							stroke-linecap="round"
+							stroke-linejoin="round"></polyline>
+					</svg>
+				</div>
+				<div
+					class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 opacity-18"
+				>
+					<svg
+						width="170"
+						height="250"
+						viewBox="0 0 120 200"
+						fill="none"
+						aria-hidden="true"
+					>
+						<polyline
+							points="10,10 100,100 10,190"
+							stroke="white"
+							stroke-width="18"
+							stroke-linecap="round"
+							stroke-linejoin="round"></polyline>
+						<polyline
+							points="40,10 130,100 40,190"
+							stroke="white"
+							stroke-width="18"
+							stroke-linecap="round"
+							stroke-linejoin="round"></polyline>
+					</svg>
+				</div>
+				<div
+					class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(255,255,255,0.22),transparent_28rem),linear-gradient(90deg,rgba(31,41,51,0.12),transparent_38%,rgba(31,41,51,0.16))]"
+				>
+				</div>
+				<div class="relative mx-auto max-w-5xl text-center">
+					<h2
+						class="text-3xl font-black uppercase leading-[1] tracking-normal sm:text-6xl lg:text-7xl"
+					>
+						¿Listo para subir<br class="hidden sm:block" /> de <span
+							class="italic text-[#1F2933]">nivel</span
+						>?
+					</h2>
+					<p
+						class="mx-auto mt-4 max-w-2xl text-base font-semibold leading-7 text-white/86 sm:mt-6 sm:text-lg sm:leading-8"
+					>
+						Contanos qué necesitás. Sin compromiso, sin tecnicismos.
+					</p>
+					<div
+						class="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row"
+					>
+						<a
+							class="inline-flex rounded-full bg-white px-6 py-3 text-center text-sm font-black text-[#1F2933] shadow-xl shadow-[#1F2933]/10 transition hover:-translate-y-0.5 hover:shadow-2xl sm:px-7 sm:py-3.5 sm:text-base"
+							href="#contacto"
+						>
+							Pedí una demo gratuita&nbsp;›
+						</a>
+						<a
+							class="inline-flex items-center gap-2 rounded-full bg-[#1F2933] px-6 py-3 text-center text-sm font-black text-white shadow-xl shadow-[#1F2933]/20 transition hover:-translate-y-0.5 hover:bg-[#111827] sm:px-7 sm:py-3.5 sm:text-base"
+							href="https://wa.me/5493516145386?text=Hola%2C%20quiero%20saber%20sobre%20un%20producto%20o%20servicio%20de%20Verticall"
+							target="_blank"
+							rel="noreferrer"
+						>
+							<svg
+								class="size-4"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path
+									d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+								></path>
+							</svg>
+							WhatsApp directo
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="contacto" class="bg-[#EEF2FF] px-4 py-14 lg:py-16">
+				<div
+					class="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_rgba(31,41,51,0.10)] sm:rounded-[2rem]"
+				>
+					<div class="grid lg:grid-cols-[360px_1fr]">
+						<div
+							class="relative overflow-hidden bg-[linear-gradient(135deg,#435ED3_0%,#233A9E_58%,#F4511E_140%)] p-5 text-white sm:p-8"
+						>
+							<div class="relative z-10">
+								<p
+									class="text-xs font-black uppercase tracking-[0.18em] text-white/70 sm:text-sm sm:tracking-[0.22em]"
+								>
+									Hablemos
+								</p>
+								<h2
+									class="mt-3 text-2xl font-black uppercase leading-tight sm:text-3xl"
+								>
+									Tu próximo paso empieza acá
+								</h2>
+								<p class="mt-3 text-sm leading-6 text-white/78 sm:mt-4 sm:text-base sm:leading-7">
+									Completá el formulario o escribinos por
+									WhatsApp. Respondemos dentro de las 24 hs
+									hábiles, sin bots de por medio.
+								</p>
+
+								<div class="mt-6 grid gap-4 text-sm sm:mt-8 sm:gap-5 sm:text-base">
+									<a
+										class="flex items-start gap-4 font-semibold text-white transition hover:text-white/80"
+										href="https://wa.me/5493516145386"
+										target="_blank"
+										rel="noreferrer"
+									>
+										<svg
+											class="mt-1 size-6 shrink-0"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											aria-hidden="true"
+										>
+											<path
+												d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6.5 6.5l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.5 2.5.6a2 2 0 0 1 1.7 2Z"
+											></path>
+										</svg>
+										<span>+54 9 351 614-5386</span>
+									</a>
+									<a
+										class="flex items-center gap-4 font-semibold text-white transition hover:text-white/80"
+										href="mailto:info@verticall.com.ar"
+									>
+										<svg
+											class="size-6 shrink-0"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											aria-hidden="true"
+										>
+											<path d="M4 6h16v12H4z"></path>
+											<path d="m4 7 8 6 8-6"></path>
+										</svg>
+										<span>info@verticall.com.ar</span>
+									</a>
+									<div
+										class="flex items-center gap-4 font-semibold text-white"
+									>
+										<svg
+											class="size-6 shrink-0"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											aria-hidden="true"
+										>
+											<path
+												d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"
+											></path>
+											<path d="M12 10.5h.01"></path>
+										</svg>
+										<span>Córdoba, Argentina</span>
+									</div>
+								</div>
+							</div>
+							<div
+								class="absolute -bottom-24 -right-24 size-60 rounded-full bg-white/15 blur-sm"
+							>
+							</div>
+							<div
+								class="absolute -bottom-10 -right-10 size-40 rounded-full bg-white/14"
+							>
+							</div>
+						</div>
+
+						<form id="demo-form" class="p-5 sm:p-8 lg:p-10">
+							<h3
+								class="text-xl font-black uppercase text-[#1F2933] sm:text-2xl"
+							>
+								Pedí una demo
+							</h3>
+							<div
+								class="mt-5 grid gap-x-8 gap-y-5 sm:mt-7 sm:grid-cols-2 sm:gap-y-6"
+							>
+								<label
+									class="grid gap-2 text-sm font-semibold text-[#6B7280]"
+								>
+									Nombre *
+									<input
+										required
+										name="nombre"
+										class="border-b border-[#CBD5E1] bg-transparent py-2 text-sm font-bold text-[#1F2933] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#F4511E] sm:text-base"
+										placeholder="Tu nombre"
+									/>
+								</label>
+								<label
+									class="grid gap-2 text-sm font-semibold text-[#6B7280]"
+								>
+									Empresa
+									<input
+										name="empresa"
+										class="border-b border-[#CBD5E1] bg-transparent py-2 text-sm font-bold text-[#1F2933] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#F4511E] sm:text-base"
+										placeholder="Empresa"
+									/>
+								</label>
+								<label
+									class="grid gap-2 text-sm font-semibold text-[#6B7280]"
+								>
+									Email *
+									<input
+										required
+										type="email"
+										name="email"
+										class="border-b border-[#CBD5E1] bg-transparent py-2 text-sm font-bold text-[#1F2933] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#F4511E] sm:text-base"
+										placeholder="vos@empresa.com"
+									/>
+								</label>
+								<label
+									class="grid gap-2 text-sm font-semibold text-[#6B7280]"
+								>
+									Teléfono / WhatsApp
+									<input
+										name="telefono"
+										type="tel"
+										inputmode="numeric"
+										pattern="[0-9]*"
+										minlength="8"
+										class="border-b border-[#CBD5E1] bg-transparent py-2 text-sm font-bold text-[#1F2933] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#F4511E] sm:text-base"
+										placeholder="543516145386"
+										oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+									/>
+								</label>
+							</div>
+							<label
+								class="mt-6 grid gap-2 text-sm font-semibold text-[#6B7280]"
+							>
+								¿Qué solución te interesa?
+								<select
+									name="solucion"
+									class="border-b border-[#CBD5E1] bg-transparent py-2 text-sm font-bold text-[#1F2933] outline-none transition focus:border-[#F4511E] sm:text-base"
+								>
+									<option value=""
+										>Seleccioná una opción</option
+									>
+									{
+										solutionOptions.map((option) => (
+											<option value={option}>
+												{option}
+											</option>
+										))
+									}
+								</select>
+							</label>
+							<label
+								class="mt-6 grid gap-2 text-sm font-semibold text-[#F4511E]"
+							>
+								Mensaje
+								<textarea
+									name="mensaje"
+									rows="3"
+									class="resize-none border-b border-[#CBD5E1] bg-transparent py-2 text-sm text-[#1F2933] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#F4511E] sm:text-base"
+									placeholder="Contanos brevemente qué necesitás"
+								></textarea>
+							</label>
+							<div class="mt-7 flex justify-end">
+								<button
+									class="rounded-2xl bg-[#F4511E] px-6 py-3 text-sm font-black text-white shadow-lg shadow-[#F4511E]/20 transition hover:scale-[1.02] hover:bg-[#FF6A2A] sm:px-8 sm:py-3.5 sm:text-base"
+									type="submit"
+								>
+									Quiero una demo
+								</button>
+							</div>
+							<p
+								class="mt-4 text-sm font-semibold text-[#435ED3]"
+							>
+								Sin spam · Sin compromiso · Respondemos en 24 hs
+								hábiles
+							</p>
+							<p
+								id="form-success"
+								class="mt-4 hidden rounded-md bg-[#EEF2FF] p-3 text-center text-sm font-black text-[#1F2933]"
+							>
+								Mensaje preparado. Te redirigimos a WhatsApp.
+							</p>
+						</form>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<AiChatWidget client:load />
+
+		<footer class="border-t border-[#E2E8F0] bg-[#F7F9FB] px-4 py-10">
+			<div
+				class="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr]"
+			>
+				<div>
+					<div class="flex items-center gap-3">
+						<div>
+							<div class="text-xl font-black tracking-[0.12em]">
+								<span class="text-[#F4511E]">V</span>ERTICALL
+							</div>
+							<div
+								class="mt-1 text-[0.58rem] font-bold uppercase tracking-[0.22em] text-[#435ED3]"
+							>
+								Customer Solutions
+							</div>
+						</div>
+						<svg
+							class="h-10 w-8 shrink-0"
+							viewBox="0 0 38 48"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							aria-hidden="true"
+						>
+							<polygon
+								points="0,0 10,0 38,24 10,48 0,48 28,24"
+								fill="#1E2834"></polygon>
+							<polygon
+								points="0,0 10,0 38,24 28,24"
+								fill="#717E8C"></polygon>
+							<polygon
+								points="28,24 38,24 10,48 0,48"
+								fill="#3E4C5A"></polygon>
+						</svg>
+					</div>
+					<p class="mt-5 max-w-sm leading-7 text-[#1F2933]">
+						Software empresarial y servicios tecnológicos para PYMES
+						y medianas empresas. Córdoba, Argentina · desde 2010.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-black uppercase text-[#1F2933]">
+						Productos
+					</h3>
+					<div
+						class="mt-4 grid gap-2 text-sm font-semibold text-[#1F2933]"
+					>
+						<a href="#productos">CRM / BPM</a>
+						<a href="#productos">LINE UP</a>
+						<a href="#productos">BUDGET</a>
+					</div>
+				</div>
+				<div>
+					<h3 class="font-black uppercase text-[#1F2933]">
+						Servicios
+					</h3>
+					<div
+						class="mt-4 grid gap-2 text-sm font-semibold text-[#1F2933]"
+					>
+						<a href="#servicios">Gestión Omnicanal</a>
+						<a href="#servicios">Octopus</a>
+						<a href="#servicios">Auditoría</a>
+						<a href="#servicios">Desarrollo a demanda</a>
+					</div>
+				</div>
+				<div>
+					<h3 class="font-black uppercase text-[#1F2933]">Empresa</h3>
+					<div
+						class="mt-4 grid gap-2 text-sm font-semibold text-[#1F2933]"
+					>
+						<a href="#nosotros">Nosotros</a>
+						<a href="#clientes">Clientes</a>
+						<a href="#contacto">Contacto</a>
+						<a
+							href="https://www.linkedin.com/"
+							target="_blank"
+							rel="noreferrer">LinkedIn</a
+						>
+					</div>
+				</div>
+			</div>
+			<div
+				class="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-[#E2E8F0] pt-6 text-sm font-semibold text-[#435ED3] sm:flex-row sm:items-center sm:justify-between"
+			>
+				<p>
+					© 2026 Verticall S.A. · Todos los derechos reservados ·
+					Córdoba, Argentina
+				</p>
+				<a
+					href="https://wa.me/5493516145386"
+					target="_blank"
+					rel="noreferrer">WhatsApp</a
+				>
+			</div>
+		</footer>
+
+		<script>
+			const prefersReducedMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			);
+			const parallaxItems = Array.from(
+				document.querySelectorAll<HTMLElement>("[data-parallax]"),
+			);
+			const stickyStacks = Array.from(
+				document.querySelectorAll<HTMLElement>("[data-sticky-stack]"),
+			);
+			const form = document.querySelector<HTMLFormElement>("#demo-form");
+			const success =
+				document.querySelector<HTMLElement>("#form-success");
+
+			if (!prefersReducedMotion.matches) {
+				document.documentElement.dataset.motionReady = "true";
+			}
+
+			function updateParallax() {
+				if (prefersReducedMotion.matches) return;
+				if (!window.matchMedia("(min-width: 1024px)").matches) {
+					for (const item of parallaxItems) item.style.transform = "";
+					return;
+				}
+				for (const item of parallaxItems) {
+					const strength = Number(
+						item.getAttribute("data-parallax") || 0,
+					);
+					const frame = item.parentElement;
+					const rect = (frame || item).getBoundingClientRect();
+					const viewport = window.innerHeight || 1;
+					const center = rect.top + rect.height / 2;
+					const progress =
+						(viewport / 2 - center) / (viewport + rect.height);
+					const clamped = Math.max(-1, Math.min(1, progress));
+					item.style.transform = `translate3d(0, ${Math.round(clamped * strength)}px, 0)`;
+				}
+			}
+
+			function updateStickyStacks() {
+				const isDesktop = window.matchMedia(
+					"(min-width: 1024px)",
+				).matches;
+				for (const stack of stickyStacks) {
+					const cards = Array.from(
+						stack.querySelectorAll<HTMLElement>(
+							"[data-stack-card]",
+						),
+					);
+					if (!isDesktop || cards.length <= 1) {
+						for (const card of cards) card.style.transform = "";
+						continue;
+					}
+
+					const rect = stack.getBoundingClientRect();
+					const scrollable = Math.max(
+						1,
+						stack.offsetHeight - window.innerHeight,
+					);
+					const progress = Math.max(
+						0,
+						Math.min(1, -rect.top / (scrollable * 0.82)),
+					);
+					const step = 1 / (cards.length - 1);
+					const distance = Math.min(window.innerHeight, 820);
+
+					cards.forEach((card, index) => {
+						if (index === 0) {
+							card.style.transform = "translate3d(0, 0, 0)";
+							return;
+						}
+
+						const start = step * (index - 1);
+						const local = Math.max(
+							0,
+							Math.min(1, (progress - start) / step),
+						);
+						const y = Math.round((1 - local) * distance);
+						card.style.transform = `translate3d(0, ${y}px, 0)`;
+					});
+				}
+			}
+
+			window.addEventListener(
+				"scroll",
+				() => {
+					updateParallax();
+					updateStickyStacks();
+				},
+				{ passive: true },
+			);
+
+			window.addEventListener("resize", () => {
+				updateParallax();
+				updateStickyStacks();
+			});
+
+			form?.addEventListener("submit", (event) => {
+				event.preventDefault();
+				const data = new FormData(form);
+				const message = [
+					"Hola Verticall, quiero una demo.",
+					`Nombre: ${data.get("nombre") || ""}`,
+					`Empresa: ${data.get("empresa") || ""}`,
+					`Email: ${data.get("email") || ""}`,
+					`Telefono: ${data.get("telefono") || ""}`,
+					`Solucion: ${data.get("solucion") || ""}`,
+					`Mensaje: ${data.get("mensaje") || ""}`,
+				].join("\n");
+
+				success?.classList.remove("hidden");
+				window.open(
+					`https://wa.me/5493516145386?text=${encodeURIComponent(message)}`,
+					"_blank",
+					"noreferrer",
+				);
+			});
+
+			updateParallax();
+			updateStickyStacks();
+		</script>
+	</body>
+</html>
